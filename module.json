@@ -1,8 +1,8 @@
 {
   "id": "pf2e-waking-nightmare",
   "title": "Waking Nightmare Automations",
-  "description": "Automates the PF2e Waking Nightmare focus spell: applies frightened by degree of success, tracks how much of that fear came from the spell, removes the effect when the spell's own fear ends, and offers the spell's extra mental damage as a toggleable row in the Strike damage roll dialog. Scales with the cast rank, is not doubled on a critical hit, and respects resistances and immunities. Designed as a companion for PF2e Toolbelt and PF2e Automations.",
-  "version": "1.1.2",
+  "description": "Automates the PF2e Waking Nightmare focus spell: applies frightened by degree of success, tracks how much of that fear came from the spell, removes the effect when the spell's own fear ends, and offers the spell's extra mental damage as a toggleable row in the Strike damage roll dialog. Scales with the cast rank, is not doubled on a critical hit, and respects resistances and immunities. Requires PF2e Toolbelt, which supplies the save hook this module listens to.",
+  "version": "1.1.3",
   "authors": [
     {
       "name": "Andrey131",
@@ -56,11 +56,13 @@
         }
       }
     ],
-    "recommends": [
+    "requires": [
       {
         "id": "pf2e-toolbelt",
         "type": "module"
-      },
+      }
+    ],
+    "recommends": [
       {
         "id": "pf2e-automations",
         "type": "module"

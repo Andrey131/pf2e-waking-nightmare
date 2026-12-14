@@ -21,9 +21,19 @@ A Foundry VTT module for the PF2e system that automates the **Waking Nightmare**
 ## Requirements
 
 - Foundry VTT 14 (verified on 14.371) and PF2e 8.7+
-- [PF2e Toolbelt](https://foundryvtt.com/packages/pf2e-toolbelt) — for the save buttons
+- **[PF2e Toolbelt](https://foundryvtt.com/packages/pf2e-toolbelt)** — required, see below
 - Damage roll dialogs enabled in the PF2e settings
 - [lib-wrapper](https://foundryvtt.com/packages/lib-wrapper) — recommended, not required
+
+### Why PF2e Toolbelt is required
+
+The module has to know that a save was rolled, and by how much it succeeded. The PF2e system offers no hook for that — there is no "a save was just rolled" event to subscribe to. Toolbelt is what provides one: its save buttons call `Hooks.callAll("pf2e-toolbelt.rollSave", …)` with the degree of success, the target and the origin spell card in a single payload. That payload is the module's only input.
+
+What this means in practice:
+
+- Saves rolled with Toolbelt's buttons on a spell card or an effect are handled.
+- A save rolled by hand from the character sheet is **not** — there is no event to catch.
+- Without Toolbelt the module does nothing at all, which is why it is declared as a hard requirement rather than a recommendation.
 
 ## Installation
 
