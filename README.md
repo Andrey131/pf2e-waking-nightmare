@@ -4,6 +4,13 @@ A Foundry VTT module for the PF2e system that automates the **Waking Nightmare**
 
 **Languages:** English | [Русский](README.ru.md)
 
+<p align="center">
+  <img src="docs/damage-dialog.png" width="330" alt="Extra mental damage offered as a toggleable modifier in the damage roll dialog">
+  <img src="docs/effects-panel.png" width="420" alt="Frightened and the Waking Nightmare marker effect on the target">
+</p>
+
+<p align="center"><em>The extra damage appears as a normal modifier in the roll dialog — tick it or untick it and the formula recalculates. On the right, the marker effect on the target.</em></p>
+
 ## Features
 
 - **Frightened by degree of success** when the save is rolled with the PF2e Toolbelt button: success → 1, failure → 2, critical failure → 3, critical success → unaffected. A stronger frightened from another source is never lowered.

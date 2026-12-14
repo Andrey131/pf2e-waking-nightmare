@@ -1,0 +1,2 @@
+# Keep the module download lean: screenshots are for the repository page only.
+docs/ export-ignore
