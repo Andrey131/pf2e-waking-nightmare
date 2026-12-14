@@ -1,0 +1,17 @@
+{
+  "WN.Settings.Enabled.Name": "Enable module",
+  "WN.Settings.Enabled.Hint": "Master switch. When off, nothing is applied and no damage is added.",
+  "WN.Settings.ApplyFrightened.Name": "Apply frightened on save",
+  "WN.Settings.ApplyFrightened.Hint": "When on, the module applies frightened 1/2/3 itself. Turn this off if PF2e Automations already applies frightened for this spell, to avoid two sources fighting over the condition.",
+  "WN.Settings.Damage.Name": "Offer mental damage in the damage roll dialog",
+  "WN.Settings.Damage.Hint": "While the target is frightened by this spell, the Strike damage roll dialog gains a toggleable \"Waking Nightmare\" row with the mental damage. Everything else is handled by the system: the formula, the chat card, the Apply Damage buttons, resistances and immunities. Requires damage roll dialogs to be enabled.",
+  "WN.Settings.SpellSlug.Name": "Spell slug",
+  "WN.Settings.SpellSlug.Hint": "Slug of the spell item this module reacts to. Default: waking-nightmare.",
+  "WN.Settings.Debug.Name": "Debug logging",
+  "WN.Settings.Debug.Hint": "Print diagnostic messages to the browser console.",
+  "WN.Effect.Name": "Waking Nightmare",
+  "WN.Effect.Description": "<p>The creature is frightened by <em>waking nightmare</em> and takes additional mental damage each time it is hit by a Strike.</p><p>This effect is removed automatically when that frightened condition ends.</p>",
+  "WN.Damage.Label": "Waking Nightmare",
+  "WN.Notify.NoToolbelt": "Waking Nightmare Automations: PF2e Toolbelt is not active, save buttons will not be detected.",
+  "WN.Notify.NoDamageDialog": "Waking Nightmare Automations: damage roll dialogs are disabled, so there is nowhere to offer the extra damage. Enable them in the PF2e system settings."
+}

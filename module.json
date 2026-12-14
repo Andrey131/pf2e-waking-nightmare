@@ -1,0 +1,64 @@
+{
+  "id": "pf2e-waking-nightmare",
+  "title": "Waking Nightmare Automations",
+  "description": "Automates the PF2e Waking Nightmare focus spell: applies frightened by degree of success, tracks how much of that fear came from the spell, removes the effect when the spell's own fear ends, and offers the spell's extra mental damage as a toggleable row in the Strike damage roll dialog. Scales with the cast rank, is not doubled on a critical hit, and respects resistances and immunities. Designed as a companion for PF2e Toolbelt and PF2e Automations.",
+  "version": "1.1.2",
+  "authors": [
+    {
+      "name": "Andrey131",
+      "url": "https://github.com/Andrey131"
+    }
+  ],
+  "url": "https://github.com/Andrey131/pf2e-waking-nightmare",
+  "bugs": "https://github.com/Andrey131/pf2e-waking-nightmare/issues",
+  "readme": "https://github.com/Andrey131/pf2e-waking-nightmare/blob/main/README.md",
+  "changelog": "https://github.com/Andrey131/pf2e-waking-nightmare/blob/main/CHANGELOG.md",
+  "license": "MIT",
+  "manifest": "https://github.com/Andrey131/pf2e-waking-nightmare/releases/latest/download/module.json",
+  "download": "https://github.com/Andrey131/pf2e-waking-nightmare/releases/latest/download/module.zip",
+  "compatibility": {
+    "minimum": "14.360",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "8.7.0"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "pf2e-toolbelt",
+        "type": "module"
+      },
+      {
+        "id": "pf2e-automations",
+        "type": "module"
+      },
+      {
+        "id": "lib-wrapper",
+        "type": "module"
+      }
+    ]
+  }
+}

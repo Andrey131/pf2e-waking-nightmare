@@ -1,0 +1,16 @@
+# Build artifacts
+*.zip
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.code-workspace
+
+# Node
+node_modules/
+package-lock.json
