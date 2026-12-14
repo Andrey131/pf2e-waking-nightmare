@@ -1,11 +1,20 @@
 import { MODULE_ID, FLAG_KEY, EFFECT_SLUG, EFFECT_IMG } from "./const.js";
-import { debug, warn } from "./util.js";
+import { debug, warn, setting, isActiveGM } from "./util.js";
 import {
   getFrightened,
   frightenedValue,
   findNightmareEffect,
   readLedger,
 } from "./state.js";
+
+/**
+ * Stored verbatim instead of the resolved string: the description is a
+ * document field, so a localize() call at creation time would freeze the text
+ * in whatever language the creating client happened to use. PF2e resolves
+ * @Localize through a global TextEditor enricher, which is why the system
+ * itself stores its own conditions this way.
+ */
+const DESCRIPTION_VALUE = "@Localize[WN.Effect.Description]";
 
 /**
  * Frightened value granted by the spell, by degree of success.
@@ -69,7 +78,7 @@ function buildEffectData({
     type: "effect",
     img: EFFECT_IMG,
     system: {
-      description: { value: game.i18n.localize("WN.Effect.Description") },
+      description: { value: DESCRIPTION_VALUE },
       duration: { expiry: null, sustained: false, unit: "unlimited", value: -1 },
       level: { value: rank },
       rules: [],
@@ -257,4 +266,57 @@ export async function onFrightenedCreated(actor, condition) {
   }
 
   await removeNightmare(actor, "frightened was removed and re-applied");
+}
+
+/**
+ * Effects keep the language they were created in: the name is a plain string
+ * field, and builds before 1.1.4 also baked the description. Rewrites both to
+ * the language of the client running this, so switching Foundry's language does
+ * not leave mixed text behind on effects that already exist.
+ *
+ * Only the name needs this from now on - the description is stored as a
+ * @Localize directive and is resolved per client at render time.
+ */
+export async function refreshEffectText() {
+  if (!isActiveGM() || !setting("enabled")) return;
+
+  const name = game.i18n.localize("WN.Effect.Name");
+
+  for (const actor of game.actors ?? []) {
+    const updates = [];
+
+    for (const item of actor.items ?? []) {
+      if (item.type !== "effect") continue;
+      if (!item.getFlag(MODULE_ID, FLAG_KEY) && item.slug !== EFFECT_SLUG) {
+        continue;
+      }
+
+      const update = { _id: item.id };
+      let changed = false;
+
+      if (item.name !== name) {
+        update.name = name;
+        changed = true;
+      }
+
+      if ((item.system?.description?.value ?? "") !== DESCRIPTION_VALUE) {
+        update["system.description.value"] = DESCRIPTION_VALUE;
+        changed = true;
+      }
+
+      if (changed) updates.push(update);
+    }
+
+    if (updates.length === 0) continue;
+
+    try {
+      await actor.updateEmbeddedDocuments("Item", updates);
+      debug("Refreshed effect text", {
+        actor: actor.name,
+        count: updates.length,
+      });
+    } catch (err) {
+      warn("Failed to refresh effect text", { actor: actor?.name, err });
+    }
+  }
 }

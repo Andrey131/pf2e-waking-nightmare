@@ -6,6 +6,7 @@ import {
   onFrightenedCreated,
   onFrightenedDeleted,
   onFrightenedUpdated,
+  refreshEffectText,
 } from "./nightmare.js";
 import { debug, warn, isActiveGM } from "./util.js";
 
@@ -20,6 +21,10 @@ Hooks.once("ready", () => {
   }
 
   registerDamageHook();
+
+  // Effects created in another language keep that text until something rewrites
+  // it; the description is resolved per client, but the name is a plain field.
+  void refreshEffectText();
 
   Hooks.on(SAVE_HOOK, (payload) => {
     void handleToolbeltSave(payload);
